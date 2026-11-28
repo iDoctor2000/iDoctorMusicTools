@@ -2,14 +2,70 @@
   "hosting": {
     "target": "tools",
     "public": "dist",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "cleanUrls": true,
     "rewrites": [
-      { "source": "/vota/**", "function": { "functionId": "shareLink", "region": "europe-west1" } },
-      { "source": "/en-vivo/**", "function": { "functionId": "shareLink", "region": "europe-west1" } },
-      { "source": "/pantalla/**", "function": { "functionId": "shareLink", "region": "europe-west1" } },
-      { "source": "/elige/**", "function": { "functionId": "shareLink", "region": "europe-west1" } },
-      { "source": "/og-card/**", "function": { "functionId": "shareLink", "region": "europe-west1" } }
+      {
+        "source": "/vota/**",
+        "function": {
+          "functionId": "shareLink",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/en-vivo/**",
+        "function": {
+          "functionId": "shareLink",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/pantalla/**",
+        "function": {
+          "functionId": "shareLink",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/elige/**",
+        "function": {
+          "functionId": "shareLink",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "/og-card/**",
+        "function": {
+          "functionId": "shareLink",
+          "region": "europe-west1"
+        }
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/apps/musicband-lite",
+        "destination": "/apps/musicband/",
+        "type": 301
+      },
+      {
+        "source": "/apps/musicband-lite/**",
+        "destination": "/apps/musicband/",
+        "type": 301
+      },
+      {
+        "source": "/en/apps/musicband-lite",
+        "destination": "/en/apps/musicband/",
+        "type": 301
+      },
+      {
+        "source": "/en/apps/musicband-lite/**",
+        "destination": "/en/apps/musicband/",
+        "type": 301
+      }
     ]
   },
   "functions": [
@@ -17,7 +73,11 @@
       "source": "functions",
       "codebase": "links",
       "runtime": "nodejs22",
-      "ignore": ["node_modules", ".git", "*.log"]
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.log"
+      ]
     }
   ]
 }

@@ -32,7 +32,7 @@ export default {
     ],
     "ogImage": "/screenshots/tuner-og.jpg",
     "icon": "/icons/tuner.png",
-    "fetchedAt": "2026-08-21"
+    "fetchedAt": "2026-11-28"
   },
   "metronome": {
     "appleId": 6772919575,
@@ -64,7 +64,7 @@ export default {
     ],
     "ogImage": "/screenshots/metronome-og.jpg",
     "icon": "/icons/metronome.png",
-    "fetchedAt": "2026-08-21"
+    "fetchedAt": "2026-11-28"
   },
   "beatbuddy-assistant": {
     "appleId": 6788465334,
@@ -101,7 +101,7 @@ export default {
     ],
     "ogImage": "/screenshots/beatbuddy-assistant-og.jpg",
     "icon": "/icons/beatbuddy-assistant.png",
-    "fetchedAt": "2026-08-21"
+    "fetchedAt": "2026-11-28"
   },
   "capo": {
     "appleId": 6771513138,
@@ -139,7 +139,7 @@ export default {
     ],
     "ogImage": "/screenshots/capo-og.jpg",
     "icon": "/icons/capo.png",
-    "fetchedAt": "2026-08-21"
+    "fetchedAt": "2026-11-28"
   },
   "livestems": {
     "appleId": 6785842131,
@@ -176,7 +176,7 @@ export default {
     ],
     "ogImage": "/screenshots/livestems-og.jpg",
     "icon": "/icons/livestems.png",
-    "fetchedAt": "2026-08-21"
+    "fetchedAt": "2026-11-28"
   },
   "vocal-warmup": {
     "appleId": 6774223047,
@@ -208,7 +208,7 @@ export default {
     ],
     "ogImage": "/screenshots/vocal-warmup-og.jpg",
     "icon": "/icons/vocal-warmup.png",
-    "fetchedAt": "2026-08-21"
+    "fetchedAt": "2026-11-28"
   },
   "musicband": {
     "appleId": 6775728069,
@@ -220,19 +220,19 @@ export default {
     "price": 0,
     "currency": "EUR",
     "formattedPrice": "Gratis",
-    "rating": 0,
-    "ratingCount": 0,
-    "version": "4.0",
+    "rating": 5,
+    "ratingCount": 2,
+    "version": "5.0.3",
     "minimumOsVersion": "17.0",
     "releaseDate": "2026-08-19",
-    "currentVersionReleaseDate": "2026-08-19",
+    "currentVersionReleaseDate": "2026-11-16",
     "languages": [
       "EN",
       "FR",
       "DE",
       "ES"
     ],
-    "fileSizeBytes": 32141312,
+    "fileSizeBytes": 46200832,
     "screenshots": [
       "/screenshots/musicband-1.webp",
       "/screenshots/musicband-2.webp",
@@ -245,6 +245,6 @@ export default {
     ],
     "ogImage": "/screenshots/musicband-og.jpg",
     "icon": "/icons/musicband.png",
-    "fetchedAt": "2026-08-21"
+    "fetchedAt": "2026-11-28"
   }
 };

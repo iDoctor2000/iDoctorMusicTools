@@ -212,6 +212,19 @@ function AppCard({ app, index }) {
             {app.available ? t.apps.pending : t.apps.soon}
           </span>
         )}
+        {(app.links || []).map((l) => (
+          <a
+            key={l.href}
+            className="ghost-button justify-center"
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            title={l.description || undefined}
+          >
+            <Icons.Users className="h-4 w-4" />
+            {l.label}
+          </a>
+        ))}
         <a className="ghost-button justify-center" href={app.pagePath}>
           {t.apps.more}
           <Icons.ArrowRight className="h-4 w-4" />

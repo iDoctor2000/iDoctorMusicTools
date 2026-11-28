@@ -9,6 +9,7 @@ export default function Footer() {
     { label: t.footer.links.appStore, href: APP_STORE_DEVELOPER_URL, external: true },
     { label: t.footer.links.privacy, href: href("privacidad/") },
     { label: t.footer.links.support, href: href("soporte/") },
+    { label: t.footer.links.updates, href: href(t.pages.whatsNewSlug) },
     { label: t.footer.links.contact, href: `mailto:${SUPPORT_EMAIL}` },
   ];
 

@@ -178,6 +178,9 @@ try {
   console.warn("  (no se pudo comprobar la ficha del desarrollador)");
 }
 
+// Una app que sale del catálogo (la Lite, retirada en noviembre de 2026) sale
+// también de aquí: si no, la web la seguiría pintando con datos viejos.
+for (const slug of Object.keys(meta)) if (!apps.some((a) => a.slug === slug)) delete meta[slug];
 await writeFile(metaPath, JSON.stringify(meta, null, 2) + "\n");
 // Copia como módulo ES: la importan a la vez Vite (navegador) y Node
 // (postbuild-seo) sin depender de import attributes para JSON.

@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Ecosystem from "./components/Ecosystem.jsx";
 import AppsSection from "./components/AppsSection.jsx";
+import Updates from "./components/Updates.jsx";
 import WhySection from "./components/WhySection.jsx";
 import AudienceSection from "./components/AudienceSection.jsx";
 import VisualExperience from "./components/VisualExperience.jsx";
@@ -19,6 +20,7 @@ export default function App() {
         <Hero />
         <Ecosystem />
         <AppsSection />
+        <Updates />
         <WhySection />
         <AudienceSection />
         <VisualExperience />

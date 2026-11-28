@@ -38,6 +38,7 @@ const strings = {
     nav: [
       { href: "#ecosistema", label: "Ecosistema" },
       { href: "#apps", label: "Apps" },
+      { href: "#novedades", label: "Novedades" },
       { href: "#pantalla", label: "En pantalla" },
       { href: "#roadmap", label: "Roadmap" },
     ],
@@ -148,6 +149,16 @@ const strings = {
       done: "En la App Store",
       soon: "En camino",
     },
+    updates: {
+      kicker: "Novedades",
+      title: "Las apps no paran de crecer",
+      text: "Cada versión publicada en la App Store, con lo que trae. Lo último, arriba.",
+      all: "Ver todas las versiones",
+      history: "Historial de la app",
+      version: (v) => `Versión ${v}`,
+      first: "Primera versión publicada en la App Store.",
+      more: "Leer más",
+    },
     cta: {
       kicker: "Afina. Mide. Transporta. Organiza. Toca en directo.",
       title: "Entra en la constelación iDoctor Music Tools",
@@ -161,6 +172,7 @@ const strings = {
         appStore: "App Store",
         privacy: "Política de privacidad",
         support: "Soporte",
+        updates: "Historial de versiones",
         contact: "Contacto",
       },
       rights: "Todos los derechos reservados.",
@@ -185,9 +197,14 @@ const strings = {
       supportAppsTitle: "Soporte por app",
       supportManualsTitle: "Manuales",
       supportManualsText:
-        "iDoctor MusicBand tiene manual de usuario en español e inglés (versiones PRO y gratuita), accesible desde el botón «?» de la propia app.",
+        "iDoctor MusicBand tiene manual de usuario en castellano, inglés, francés y alemán, accesible desde el botón «?» de la propia app.",
       supportPrivacyText: "Cómo tratamos tus datos:",
       writeReview: "Escribir una reseña",
+      versionsTitle: "Historial de versiones",
+      whatsNewTitle: "Novedades y versiones",
+      whatsNewIntro:
+        "Todas las versiones de las apps de iDoctor Music Tools publicadas en la App Store, con lo que trae cada una. Lo más reciente, primero.",
+      whatsNewSlug: "novedades/",
     },
   },
   en: {
@@ -195,6 +212,7 @@ const strings = {
     nav: [
       { href: "#ecosistema", label: "Ecosystem" },
       { href: "#apps", label: "Apps" },
+      { href: "#novedades", label: "What's new" },
       { href: "#pantalla", label: "Screens" },
       { href: "#roadmap", label: "Roadmap" },
     ],
@@ -302,6 +320,16 @@ const strings = {
       done: "On the App Store",
       soon: "On the way",
     },
+    updates: {
+      kicker: "What's new",
+      title: "The apps keep growing",
+      text: "Every version released on the App Store, with what it brings. Latest first.",
+      all: "See every version",
+      history: "App history",
+      version: (v) => `Version ${v}`,
+      first: "First version released on the App Store.",
+      more: "Read more",
+    },
     cta: {
       kicker: "Tune. Measure. Transpose. Organise. Play live.",
       title: "Enter the iDoctor Music Tools constellation",
@@ -315,6 +343,7 @@ const strings = {
         appStore: "App Store",
         privacy: "Privacy policy",
         support: "Support",
+        updates: "Version history",
         contact: "Contact",
       },
       rights: "All rights reserved.",
@@ -339,9 +368,14 @@ const strings = {
       supportAppsTitle: "Support per app",
       supportManualsTitle: "Manuals",
       supportManualsText:
-        "iDoctor MusicBand has a user manual in Spanish and English (PRO and free versions), available from the “?” button inside the app.",
+        "iDoctor MusicBand has a user manual in English, Spanish, French and German, available from the “?” button inside the app.",
       supportPrivacyText: "How we handle your data:",
       writeReview: "Write a review",
+      versionsTitle: "Version history",
+      whatsNewTitle: "What's new and every version",
+      whatsNewIntro:
+        "Every version of the iDoctor Music Tools apps released on the App Store, with what each one brings. Latest first.",
+      whatsNewSlug: "whats-new/",
     },
   },
 };

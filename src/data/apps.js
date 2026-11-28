@@ -17,22 +17,20 @@ export const apps = [
   {
     slug: "tuner",
     appleId: 6770253477,
-    name: "iDoctor Tuner Pro",
+    name: "iDoctor TunerPro",
     tagline: "Afinación precisa en un universo de frecuencias.",
     status: "Disponible",
     description:
-      "iDoctor Tuner Pro es un afinador cromático multiinstrumento diseñado para músicos que necesitan precisión, claridad visual y rapidez. Afina guitarra, guitarra de 12 cuerdas, bajo, ukelele, guitalele, mandolina, violín, tres cubano, requinto, bandurria y banjo de 4 y 5 cuerdas, con cuatro modos de afinación (digital, medidor, aguja analógica y tonos de referencia). Su interfaz oscura y luminosa permite usarlo cómodamente en ensayo, estudio o directo. Sin anuncios, sin suscripción y sin compras dentro de la app: pagas una vez y es tuyo.",
+      "iDoctor TunerPro es un afinador multiinstrumento para músicos que quieren precisión, sencillez y cero distracciones. Afina 13 instrumentos —guitarra, guitarra de 12 cuerdas, bajo de 4 y 5 cuerdas, ukelele, guitalele, mandolina, violín, tres cubano, requinto, bandurria y banjo de 4 y 5 cuerdas— en afinación estándar o alternativa (Drop D, medio tono abajo, Open G, Open D, DADGAD…). Con cuatro modos de afinación y cejilla por trastes: eliges el traste y el afinador recalcula cada cuerda, para afinar el instrumento tal y como lo vas a tocar. El micrófono solo analiza frecuencias: nada se graba ni sale del iPhone. Sin anuncios, sin suscripción y sin compras dentro de la app: pagas una vez y es tuyo.",
     features: [
+      "13 instrumentos: de la guitarra y el bajo al tres cubano, la bandurria o el banjo",
+      "Afinaciones alternativas: Drop D, medio tono abajo, Open G, Open D, DADGAD…",
+      "Cejilla por trastes: el afinador recalcula cada cuerda del traste 1 al 12",
+      "Cuatro modos: galga digital de colores, medidor en cents, aguja analógica y de oído",
+      "Indicadores fluidos que se deslizan hacia la nota, sin saltos",
+      "En castellano, inglés, francés y alemán",
+      "El audio no se graba ni se envía: solo se analizan frecuencias",
       "Sin anuncios, sin suscripción y sin compras dentro de la app",
-      "Bandurria, tres cubano, requinto, guitalele, mandolina y banjo",
-      "Cuatro modos: digital, medidor, aguja analógica y de oído",
-      "Afinador cromático preciso",
-      "Detección de frecuencia en tiempo real",
-      "Visualización clara de nota y desviación",
-      "Diseño oscuro profesional",
-      "Pensado para escenario y práctica diaria",
-      "Compatible con distintos instrumentos",
-      "Interfaz rápida, limpia y sin distracciones",
     ],
     audience:
       "Guitarristas, bajistas, cantantes, profesores, músicos de directo y estudiantes.",
@@ -50,16 +48,14 @@ export const apps = [
     description:
       "iDoctor Metronome Pro es un metrónomo profesional para músicos que necesitan precisión, control y una interfaz visual potente, con app nativa para Apple Watch: el tempo va contigo en la muñeca, sin sacar el iPhone. Está pensado para practicar, ensayar, estudiar ritmos complejos y tocar en directo con un tempo sólido.",
     features: [
-      "App nativa para Apple Watch: el tempo en la muñeca",
-      "Rango amplio de BPM",
-      "Tap Tempo",
-      "Compases configurables",
-      "Subdivisiones rítmicas",
-      "LEDs visuales sincronizados",
-      "Sonidos diferenciados para acento, pulso y subdivisión",
-      "Primer golpe de compás distinguible",
+      "App nativa para Apple Watch, también sin el iPhone cerca",
+      "Tap Tempo en el iPhone y en el reloj, con confirmación háptica",
+      "Rango amplio de BPM, compases configurables y subdivisiones",
+      "Sonidos distintos para acento, pulso y subdivisión",
+      "LEDs visuales sincronizados y primer tiempo bien marcado",
       "Presets musicales de tempo",
-      "Interfaz oscura, clara y visible en escenario",
+      "En 7 idiomas: castellano, inglés, francés, alemán, italiano, hindi y chino",
+      "Interfaz oscura, clara y visible en el escenario",
     ],
     audience:
       "Bateristas, guitarristas, bajistas, pianistas, profesores, estudiantes y bandas.",
@@ -101,15 +97,15 @@ export const apps = [
     tagline: "Transporta canciones como si movieras estrellas.",
     status: "Disponible",
     description:
-      "iDoctor Capo Pro ayuda a guitarristas y cantantes a encontrar rápidamente la tonalidad adecuada usando cejilla. Permite entender cómo cambia una canción al colocar la cejilla en distintos trastes y facilita adaptar canciones a la voz del cantante.",
+      "iDoctor Capo Pro resuelve en segundos un problema de cada ensayo: la canción está en un tono incómodo, o el cantante la necesita más baja o más alta. Transporta los acordes por semitonos, calcula en qué traste poner la cejilla para tocar con posiciones abiertas y te propone la forma más cómoda de tocarla, en guitarra o en ukelele. Escribe la progresión (por ejemplo G – D – Em – C), elige el tono y copia el resultado. Funciona sin conexión, sin registro y sin anuncios.",
     features: [
-      "Cálculo de tonalidades con cejilla",
-      "Ayuda para transportar canciones",
-      "Ideal para adaptar canciones a la voz",
-      "Interfaz visual sencilla y rápida",
-      "Pensada para guitarra acústica y eléctrica",
-      "Herramienta útil para ensayos y directos",
-      "Diseño oscuro coherente con el ecosistema iDoctor Music Tools",
+      "Transposición de acordes por semitonos, al momento",
+      "Calculadora de cejilla: en qué traste ponerla para tocar con posiciones abiertas",
+      "Busca la forma más cómoda de tocar la canción",
+      "Modo guitarra y modo ukelele",
+      "Convierte progresiones enteras y copia el resultado",
+      "Funciona sin conexión, sin registro y sin anuncios",
+      "En castellano, inglés, chino, hindi y árabe",
     ],
     audience:
       "Guitarristas, cantantes, compositores, profesores y músicos de versiones.",
@@ -121,24 +117,35 @@ export const apps = [
   {
     slug: "musicband",
     appleId: 6775728069,
-    name: "iDoctor MusicBand",
+    name: "iDoctor MusicBand Pro",
     displayName: "iDoctor MusicBand Pro",
     tagline: "El centro de mando de tu banda.",
     status: "Disponible",
     description:
-      "iDoctor MusicBand es el centro de mando del directo: repertorio, setlists, agenda de conciertos y ensayos, y toda la banda dentro con su propio acceso. En el escenario, el Modo Show pinta letra y acordes a pantalla completa, con autoscroll, transposición y anotaciones a lápiz; las pistas multipista salen por canales independientes —la música al PA y el click a los in-ears— con MIDI y pedaleras AirTurn. Y su función más celebrada, el Concierto Interactivo: el público escanea un QR y vota la siguiente canción desde su móvil, con recuento en vivo, karaoke en el teléfono y pantalla de proyección para la sala. La app se descarga gratis y las funciones Pro van por suscripción, con 14 días de prueba.",
+      "iDoctor MusicBand es el centro de mando del directo, en iPad, iPhone y Mac: repertorio, setlists, agenda de conciertos y ensayos, y toda la banda dentro con su propio acceso. En el escenario, el Modo Show pinta letra y acordes a pantalla completa, con autoscroll, transposición, cejilla y anotaciones a lápiz; las pistas multipista salen por canales independientes —la música al PA, el click y las órdenes habladas a los in-ears— desde una nube propia que comparte toda la banda. Gobierna el rig con presets MIDI, TouchMIDI, el BeatBuddy, pedales AirTurn, botones Flic 2 o el Apple Watch. Y hay dos cosas que no hace ninguna otra: el Portal del Músico, una web donde cada miembro de la banda consulta sus conciertos, ensayos, setlists y letras aunque no tenga un iPhone; y el Concierto Interactivo, con el público votando por QR la siguiente canción en el bolo, o el repertorio días antes desde un enlace en tus redes. La app se descarga gratis y las funciones Pro van por suscripción, con 14 días de prueba.",
     features: [
-      "Concierto Interactivo: el público vota la siguiente canción por QR",
-      "Pantalla de proyección 16:9 para la sala, con tu logo",
-      "Setlists con duración real, descansos y bloques con notas",
-      "Repertorio con tonalidad, tempo, duración, cejilla y preparación",
-      "Toda la banda dentro: cada músico con su propio acceso",
-      "PRO: Modo Show con letra, acordes, autoscroll y transposición",
-      "PRO: stems multipista con click y órdenes a los in-ears",
-      "PRO: pedales AirTurn BT500S y pedaleras MIDI, con anotaciones Apple Pencil",
+      "Portal del Músico: cada músico ve conciertos, setlists y letras desde la web, sin iPhone",
+      "Concierto Interactivo: el público vota por QR en el bolo, o días antes desde un enlace",
+      "Invita a tu banda con un enlace o un QR: cada músico con su propio acceso",
+      "Setlists con duración real, descansos, bloques y temas enlazados",
+      "En iPad, iPhone y Mac, en castellano, inglés, francés y alemán",
+      "PRO: Modo Show con letra, acordes, autoscroll, transposición y cejilla",
+      "PRO: pistas multipista con click y órdenes a los in-ears, en la nube de la banda",
+      "PRO: MIDI, TouchMIDI y BeatBuddy, con pedales AirTurn, Flic 2 o el Apple Watch",
     ],
     audience:
       "Bandas, grupos de versiones, orquestas, músicos de directo y directores musicales.",
+    // ENLACES PROPIOS (19-09-2026, petición de Juan: «que el link sea más
+    // fácil de encontrar»). La web hablaba del Portal del Músico sin enlazarlo.
+    links: [
+      {
+        label: "Abrir el Portal del Músico",
+        href: "https://idoctormusicband.web.app/musicos/",
+        description: "La web donde tu banda ve conciertos, ensayos, setlists y letras. Entra con el nombre y la contraseña que te dio el gestor, o con tu Google.",
+      },
+    ],
+    note:
+      "¿Solo quieres probarla? iDoctor MusicBand se descarga gratis y te deja montar tu repertorio, tus setlists y tu agenda sin pagar nada.",
     appStoreUrl: "https://apps.apple.com/app/id6775728069",
     // SUSCRIPCIÓN (2026-08-19): la app se descarga gratis; las funciones Pro
     // van por suscripción. Este bloque lo pintan la web y las páginas SEO, y

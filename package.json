@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "store": "node scripts/fetch-store-meta.mjs",
+    "store": "node scripts/fetch-store-meta.mjs && node scripts/fetch-version-history.mjs",
     "build": "vite build && node scripts/postbuild-seo.mjs",
     "build:site": "VITE_BASE=/ VITE_SITE_URL=https://idoctormusic.com npm run build",
     "build:redirect": "node scripts/build-redirect-site.mjs",

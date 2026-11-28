@@ -19,16 +19,7 @@ import { mkdir, readFile, writeFile, copyFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { BRAND_SLOGAN } from "../src/data/apps.js";
-import {
-  LANGS,
-  getApps,
-  getAudiences,
-  getEcosystemPoints,
-  getRoadmap,
-  langPrefix,
-  localPath,
-  APP_STORE_DEVELOPER_URL,
-} from "../src/data/catalog.js";
+import { LANGS, getApps, getAudiences, getEcosystemPoints, getRoadmap, langPrefix, localPath, APP_STORE_DEVELOPER_URL, getUpdates, formatDate } from "../src/data/catalog.js";
 import { stringsFor } from "../src/i18n/index.js";
 
 const siteUrl = (process.env.VITE_SITE_URL || "https://idoctormusic.com").replace(/\/+$/, "");
@@ -372,6 +363,16 @@ p,li{color:#cbd5e1;line-height:1.75;font-size:17px}
 .also img{width:44px;height:44px;border-radius:12px}
 .also small{display:block;color:#94a3b8;font-size:12px}
 footer{margin-top:48px;color:#64748b;font-size:14px}
+.versions details{border-top:1px solid rgba(255,255,255,.08);padding:12px 0}
+.versions details:first-of-type{border-top:0}
+.versions summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.versions summary::-webkit-details-marker{display:none}
+.versions summary b{color:#f8fafc;font-size:18px}.versions summary span{color:#94a3b8;font-size:14px}
+.versions summary .app{display:inline-flex;align-items:center;gap:8px;color:#22d3ee;font-weight:800;font-size:15px}
+.versions summary .app img{width:26px;height:26px;border-radius:7px}
+.versions .notes h4{margin:14px 0 4px;color:#e2e8f0;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.versions .notes p,.versions .notes li{font-size:15px;line-height:1.65;margin:4px 0}
+.versions .notes ul{margin:4px 0;padding-left:20px}
 ul.features{columns:2;column-gap:28px;padding-left:20px}@media(max-width:640px){ul.features{columns:1}}
 .privacy h2{font-size:20px}.privacy p{white-space:pre-line}
 `.trim();
@@ -414,7 +415,7 @@ function pageShell({ lang, title, description, canonical, urls, ogImage, ogType 
         </nav>
       </div>
 ${body}
-      <footer>© ${new Date().getFullYear()} iDoctor Music Tools · <a href="${localPath(lang, META[lang].privacySlug)}">${esc(t.footer.links.privacy)}</a> · <a href="${localPath(lang, META[lang].supportSlug)}">${esc(t.footer.links.support)}</a></footer>
+      <footer>© ${new Date().getFullYear()} iDoctor Music Tools · <a href="${localPath(lang, META[lang].privacySlug)}">${esc(t.footer.links.privacy)}</a> · <a href="${localPath(lang, META[lang].supportSlug)}">${esc(t.footer.links.support)}</a> · <a href="${localPath(lang, t.pages.whatsNewSlug)}">${esc(t.footer.links.updates)}</a></footer>
     </main>
   </body>
 </html>`;
@@ -445,6 +446,77 @@ function subscriptionSection(app, lang, t) {
           <a href="${rel(localPath(lang, s.privacyPath))}">${esc(s.privacyLabel)}</a>
         </p>
       </section>`;
+}
+
+// ---------- historial de versiones (28-11-2026) ----------
+/// Las notas de la App Store (texto con saltos) en HTML: las líneas cortas sin
+/// punto final y en MAYÚSCULAS son títulos; las que empiezan por viñeta, lista.
+function notesHtml(notes) {
+  const out = [];
+  let list = [];
+  const flush = () => { if (list.length) { out.push(`<ul>${list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`); list = []; } };
+  for (const raw of String(notes || "").split("\n")) {
+    const l = raw.trim();
+    if (!l) { flush(); continue; }
+    const bullet = l.match(/^[•·\-–*]\s*(.+)$/);
+    if (bullet) { list.push(bullet[1]); continue; }
+    flush();
+    const heading = l.length <= 70 && !/[.:;,]$/.test(l) && (l === l.toUpperCase() || l.split(" ").length <= 6);
+    out.push(heading ? `<h4>${esc(l)}</h4>` : `<p>${esc(l)}</p>`);
+  }
+  flush();
+  return out.join("");
+}
+
+function versionsSection(app, lang, t) {
+  if (!app.versions?.length) return "";
+  return `
+      <section class="panel versions" id="versiones">
+        <h2>${esc(t.pages.versionsTitle)}</h2>
+        ${app.versions
+          .map(
+            (v, i) => `<details${i === 0 ? " open" : ""}><summary><b>${esc(t.updates.version(v.version))}</b><span>${esc(formatDate(v.date, lang))}</span></summary>
+          <div class="notes">${v.notes ? notesHtml(v.notes) : `<p>${esc(t.updates.first)}</p>`}</div></details>`,
+          )
+          .join("")}
+        <p style="margin-top:14px"><a href="${rel(localPath(lang, t.pages.whatsNewSlug))}">${esc(t.updates.all)} →</a></p>
+      </section>`;
+}
+
+function whatsNewPage(lang) {
+  const t = stringsFor(lang);
+  const canonical = abs(localPath(lang, t.pages.whatsNewSlug));
+  const urls = Object.fromEntries(LANGS.map((l) => [l, abs(localPath(l, stringsFor(l).pages.whatsNewSlug))]));
+  const updates = getUpdates(lang);
+  const body = `
+      <h1>${esc(t.pages.whatsNewTitle)}</h1>
+      <p>${esc(t.pages.whatsNewIntro)}</p>
+      <section class="panel versions">
+        ${updates
+          .map(
+            (u, i) => `<details${i < 3 ? " open" : ""}><summary><a class="app" href="${rel(u.app.pagePath)}#versiones">${u.app.iconImage ? `<img src="${rel(u.app.iconImage)}" alt="" width="26" height="26" loading="lazy" />` : ""}${esc(u.app.name)}</a><b>${esc(t.updates.version(u.version))}</b><span>${esc(formatDate(u.date, lang))}</span></summary>
+          <div class="notes">${u.notes ? notesHtml(u.notes) : `<p>${esc(t.updates.first)}</p>`}</div></details>`,
+          )
+          .join("")}
+      </section>`;
+  return pageShell({
+    lang,
+    title: `${t.pages.whatsNewTitle} | iDoctor Music Tools`,
+    description: truncate(t.pages.whatsNewIntro),
+    canonical,
+    urls,
+    ogType: "website",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: t.pages.whatsNewTitle,
+      url: canonical,
+      inLanguage: lang,
+      isPartOf: { "@id": websiteId(lang) },
+      publisher: { "@id": orgId },
+    },
+    body,
+  });
 }
 
 function appPage(app, lang, allApps) {
@@ -492,7 +564,9 @@ function appPage(app, lang, allApps) {
               (app.reviewUrl ? `<a class="cta ghost" href="${esc(app.reviewUrl)}" rel="noopener">${esc(t.pages.rate)}</a>` : "")
             : `<p><strong>${esc(app.available ? m.pending : m.soon)}</strong></p>`
         }
+        ${(app.links || []).map((l) => `<a class="cta ghost" href="${esc(l.href)}" rel="noopener">${esc(l.label)}</a>`).join("")}
       </div>
+      ${(app.links || []).map((l) => (l.description ? `<p>${esc(l.description)}</p>` : "")).join("")}
       ${
         app.screenshots.length
           ? `<section class="panel"><h2>${esc(t.pages.screenshotsTitle)}</h2><div class="shots">${app.screenshots
@@ -510,6 +584,7 @@ function appPage(app, lang, allApps) {
         ${app.note ? `<p><em>${esc(app.note)}</em></p>` : ""}
       </section>
       ${subscriptionSection(app, lang, t)}
+      ${versionsSection(app, lang, t)}
       <section class="panel">
         <h2>${esc(t.pages.alsoTitle)}</h2>
         <div class="also">${others
@@ -661,6 +736,7 @@ for (const lang of LANGS) {
   }
   await write(`${localPath(lang, META[lang].privacySlug)}index.html`.replace(/^\//, ""), await privacyPage(lang));
   await write(`${localPath(lang, META[lang].supportSlug)}index.html`.replace(/^\//, ""), supportPage(lang, appsByLang[lang]));
+  await write(`${localPath(lang, stringsFor(lang).pages.whatsNewSlug)}index.html`.replace(/^\//, ""), whatsNewPage(lang));
 }
 
 // ---------- sitemap con hreflang ----------
@@ -675,6 +751,7 @@ for (const app of appsByLang.es) {
     app.available ? "0.9" : "0.6",
   );
 }
+pushPair(Object.fromEntries(LANGS.map((l) => [l, abs(localPath(l, stringsFor(l).pages.whatsNewSlug))])), "0.7", "weekly");
 pushPair(Object.fromEntries(LANGS.map((l) => [l, supportUrl(l)])), "0.5", "monthly");
 pushPair(Object.fromEntries(LANGS.map((l) => [l, privacyUrl(l)])), "0.3", "yearly");
 
